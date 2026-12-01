@@ -91,13 +91,13 @@ jobs:
           persist-credentials: false
       - name: Configure AWS via OIDC
         if: env.AWS_ROLE_ARN != ''
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6
         with:
           role-to-assume: ${{ env.AWS_ROLE_ARN }}
           aws-region: ${{ inputs.aws-region }}
       - name: Configure legacy credentials (migration only)
         if: env.AWS_ROLE_ARN == ''
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
@@ -125,7 +125,7 @@ jobs:
           echo "changes=$status" >> "$GITHUB_OUTPUT"
           terraform -chdir="$TF_DIR" show -json reviewed.tfplan | python3 .static-site-kit/scripts/check_plan.py
           printf '%s' "$GITHUB_SHA" > "$TF_DIR/plan-commit.txt"
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: plan-${{ inputs.site-id }}-${{ inputs.environment }}-${{ github.run_id }}-${{ github.run_attempt }}
           retention-days: 1
@@ -161,13 +161,13 @@ jobs:
           persist-credentials: false
       - name: Configure AWS via OIDC
         if: env.AWS_ROLE_ARN != ''
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6
         with:
           role-to-assume: ${{ env.AWS_ROLE_ARN }}
           aws-region: ${{ inputs.aws-region }}
       - name: Configure legacy credentials (migration only)
         if: env.AWS_ROLE_ARN == ''
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
@@ -180,7 +180,7 @@ jobs:
         run: python3 .static-site-kit/scripts/check_backend.py "$TF_DIR" "$BACKEND_FILE"
       - name: Initialize
         run: terraform -chdir="$TF_DIR" init -lockfile=readonly -backend-config="$BACKEND_FILE"
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: plan-${{ inputs.site-id }}-${{ inputs.environment }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ inputs.working-directory }}
